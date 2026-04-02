@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <!-- ─── SEO Meta Tags ──────────────────────────────────────────────────── -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDFinfinity – All-in-One PDF & File Toolkit</title>
+  <meta name="description" content="PDFinfinity: Compress, merge, split, convert PDFs and images online for free. Fast, secure, and no installation required." />
+  <meta name="keywords" content="PDF tools, compress PDF, merge PDF, split PDF, Word to PDF, PDF converter, image compressor, online PDF editor" />
+  <meta name="author" content="PDFinfinity" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pdfinfinity.app" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pdfinfinity.app" />
+  <meta property="og:title" content="PDFinfinity – All-in-One PDF & File Toolkit" />
+  <meta property="og:description" content="Compress, merge, split, and convert PDFs and images. Free, fast, and secure." />
+  <meta property="og:image" content="https://pdfinfinity.app/og-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PDFinfinity – All-in-One PDF & File Toolkit" />
+  <meta name="twitter:description" content="The only PDF toolkit you'll ever need. Free, fast, and secure." />
+
+  <!-- Favicon (SVG inline) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23004395'/><text y='22' x='4' font-size='18' font-family='Arial' font-weight='bold' fill='white'>∞</text></svg>" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary:                  '#004395',
+            'primary-container':      '#005ac2',
+            'primary-fixed':          '#d8e2ff',
+            'on-primary':             '#ffffff',
+            'on-primary-fixed':       '#001a42',
+            surface:                  '#f8f9fa',
+            'surface-container-low':  '#f3f4f5',
+            'surface-container':      '#edeeef',
+            'surface-container-high': '#e7e8e9',
+            'surface-container-lowest': '#ffffff',
+            'on-surface':             '#191c1d',
+            'on-surface-variant':     '#414750',
+            'outline-variant':        '#c1c7d2',
+            outline:                  '#717782',
+            secondary:                '#535f70',
+            'secondary-container':    '#d7e3f8',
+            error:                    '#ba1a1a',
+            'error-container':        '#ffdad6',
+            // Dark mode
+            'dark-surface':           '#111318',
+            'dark-surface-low':       '#1d2024',
+            'dark-surface-container': '#21252a',
+            'dark-on-surface':        '#e2e2e9',
+            'dark-on-variant':        '#a0acbc',
+            'dark-primary':           '#adc6ff',
+          },
+          fontFamily: {
+            headline: ['Manrope', 'sans-serif'],
+            body:     ['Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            xl:   '1rem',
+            '2xl':'1.5rem',
+            '3xl':'2rem',
+            full: '9999px',
+          },
+          boxShadow: {
+            'blue-glow': '0 24px 48px -12px rgba(0,67,149,0.12)',
+            'blue-sm':   '0 8px 24px -4px rgba(0,67,149,0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ── Custom CSS ─────────────────────────────────────────────────────── */
+    :root {
+      --primary: #004395;
+      --primary-light: #005ac2;
+      --surface: #f8f9fa;
+      --on-surface: #191c1d;
+      --transition: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .dark {
+      --surface: #111318;
+      --on-surface: #e2e2e9;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--surface);
+      color: var(--on-surface);
+      transition: background-color 0.3s var(--transition), color 0.3s var(--transition);
+    }
+
+    /* Signature gradient */
+    .signature-gradient {
+      background: linear-gradient(135deg, #004395 0%, #005ac2 100%);
+    }
+
+    /* Glass nav */
+    .glass-nav {
+      background: rgba(248, 249, 250, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .dark .glass-nav {
+      background: rgba(17, 19, 24, 0.85);
+    }
+
+    /* Hero dot pattern */
+    .hero-pattern {
+      background-color: #f8f9fa;
+      background-image: radial-gradient(#d8e2ff 0.6px, transparent 0.6px),
+                        radial-gradient(#d8e2ff 0.6px, #f8f9fa 0.6px);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
+    }
+    .dark .hero-pattern {
+      background-color: #111318;
+      background-image: radial-gradient(rgba(173,198,255,0.15) 0.6px, transparent 0.6px),
+                        radial-gradient(rgba(173,198,255,0.15) 0.6px, #111318 0.6px);
+    }
+
+    /* Drag & drop zone */
+    .drop-zone {
+      transition: all 0.25s var(--transition);
+      cursor: pointer;
+      border: 2px dashed rgba(0, 67, 149, 0.25);
+    }
+    .drop-zone.drag-over {
+      border-color: #004395;
+      background-color: rgba(0, 67, 149, 0.04);
+      box-shadow: inset 0 0 0 3px rgba(0, 67, 149, 0.1);
+    }
+    .dark .drop-zone {
+      border-color: rgba(173, 198, 255, 0.25);
+    }
+    .dark .drop-zone.drag-over {
+      border-color: #adc6ff;
+      background-color: rgba(173, 198, 255, 0.05);
+    }
+
+    /* Tool cards */
+    .tool-card {
+      transition: transform 0.3s var(--transition), box-shadow 0.3s var(--transition), border-color 0.3s var(--transition);
+      cursor: pointer;
+    }
+    .tool-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px -12px rgba(0,67,149,0.12);
+    }
+
+    /* Progress bar animation */
+    @keyframes progress-stripe {
+      0%   { background-position: 0 0; }
+      100% { background-position: 40px 0; }
+    }
+    .progress-animated {
+      background-image: linear-gradient(
+        45deg,
+        rgba(255,255,255,0.15) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255,255,255,0.15) 50%,
+        rgba(255,255,255,0.15) 75%,
+        transparent 75%
+      );
+      background-size: 40px 40px;
+      animation: progress-stripe 0.8s linear infinite;
+    }
+
+    /* Floating badge animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+    .floating { animation: float 3s ease-in-out infinite; }
+
+    /* Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      width: 20px; height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    /* Smooth page transitions */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .page-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* File list item */
+    .file-item {
+      transition: background 0.15s;
+    }
+    .file-item:hover { background: rgba(0,67,149,0.04); }
+
+    /* Toast notifications */
+    #toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .toast {
+      padding: 0.875rem 1.25rem;
+      border-radius: 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      max-width: 360px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      animation: slideIn 0.3s var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+    .toast.success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .toast.error   { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .toast.info    { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Mobile nav overlay */
+    #mobile-nav {
+      transition: transform 0.3s var(--transition), opacity 0.3s var(--transition);
+    }
+    #mobile-nav.open { transform: translateX(0); opacity: 1; pointer-events: all; }
+
+    /* Dark mode toggles */
+    .dark .bg-white { background-color: #21252a !important; }
+    .dark .text-slate-900 { color: #e2e2e9 !important; }
+    .dark .text-slate-500, .dark .text-slate-600 { color: #a0acbc !important; }
+    .dark .bg-slate-50 { background-color: #1d2024 !important; }
+    .dark .bg-surface-container-low { background-color: #1d2024 !important; }
+    .dark .bg-surface-container-lowest { background-color: #21252a !important; }
+    .dark .border-slate-200 { border-color: rgba(255,255,255,0.06) !important; }
+    .dark .border-outline-variant { border-color: rgba(255,255,255,0.08) !important; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,67,149,0.2); border-radius: 3px; }
+
+    /* Focus styles */
+    :focus-visible {
+      outline: 2px solid #717782;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    /* Range input */
+    input[type="range"] { accent-color: #004395; }
+
+    /* Responsive image preview grid */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 0.5rem;
+    }
+
+    /* Tooltip */
+    [data-tooltip] { position: relative; }
+    [data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 110%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #191c1d;
+      color: white;
+      padding: 0.25rem 0.625rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    [data-tooltip]:hover::after { opacity: 1; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <header class="fixed top-0 w-full z-50 glass-nav border-b border-outline-variant/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" onclick="showPage('home')" class="flex items-center gap-2.5 font-headline font-extrabold text-xl text-on-surface">
+        <div class="w-8 h-8 signature-gradient rounded-lg flex items-center justify-center text-white text-lg font-black leading-none select-none">∞</div>
+        <span>PDFinfinity</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1">
+        <button onclick="showPage('home')" data-nav="home" class="nav-btn px-4 py-2 rounded-full text-sm font-medium text-on-surface-variant hover:bg-surface-container transition-colors">Tools</button>
+        <button onclick="showPage('about')" data-nav="about" class="nav-btn px-4 py-2 rounded-full text-sm font-medium text-on-surface-variant hover:bg-surface-container transition-colors">About</button>
+        <a href="#api-section" class="px-4 py-2 rounded-full text-sm font-medium text-on-surface-variant hover:bg-surface-container transition-colors">API</a>
+      </nav>
+
+      <!-- Right controls -->
+      <div class="flex items-center gap-2">
+        <!-- Dark mode toggle -->
+        <button onclick="toggleDarkMode()" id="theme-btn" data-tooltip="Toggle dark mode"
+          class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+          <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 7a5 5 0 100 10A5 5 0 0012 7z"/></svg>
+          <svg id="moon-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+
+        <!-- Mobile menu toggle -->
+        <button onclick="toggleMobileNav()" class="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobile-nav" class="md:hidden bg-surface border-t border-outline-variant/20 px-4 py-3 flex flex-col gap-1 transform -translate-y-2 opacity-0 pointer-events-none">
+      <button onclick="showPage('home'); toggleMobileNav()" class="text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-surface-container transition-colors">🛠️ All Tools</button>
+      <button onclick="showPage('about'); toggleMobileNav()" class="text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-surface-container transition-colors">ℹ️ About</button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       HOME PAGE
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <div id="page-home" class="page-section active pt-20">
+
+    <!-- Hero Section -->
+    <section class="hero-pattern min-h-[85vh] flex items-center relative overflow-hidden">
+      <!-- Decorative blob -->
+      <div class="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-primary-fixed/20 blur-3xl pointer-events-none transform translate-x-1/3 -translate-y-1/4"></div>
+      <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-secondary-container/30 blur-3xl pointer-events-none transform -translate-x-1/3 translate-y-1/4"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-20 grid lg:grid-cols-2 gap-16 items-center relative">
+
+        <!-- Left: copy -->
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-secondary-container text-primary rounded-full text-xs font-semibold mb-6 uppercase tracking-widest">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            Free · No signup required
+          </div>
+
+          <h1 class="font-headline text-4xl sm:text-5xl lg:text-6xl font-black text-on-surface leading-[1.1] mb-6">
+            All-in-One<br/>
+            <span class="text-primary">PDF & File</span><br/>
+            Toolkit
+          </h1>
+          <p class="text-on-surface-variant text-lg leading-relaxed mb-10 max-w-lg">
+            Compress, merge, split, and convert PDFs and images — right in your browser.
+            No installation. No account. Just results.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <button onclick="document.getElementById('tools-section').scrollIntoView({behavior:'smooth'})"
+              class="signature-gradient text-white px-8 py-3.5 rounded-full font-semibold text-sm hover:opacity-90 transition-all shadow-blue-glow flex items-center gap-2">
+              Explore Tools
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <button onclick="showPage('tool', 'compress-pdf')"
+              class="bg-surface-container-lowest border border-outline-variant/60 text-on-surface px-8 py-3.5 rounded-full font-semibold text-sm hover:border-primary/40 hover:shadow-blue-sm transition-all">
+              Compress PDF
+            </button>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="flex flex-wrap gap-6 mt-12">
+            <div class="flex items-center gap-2 text-on-surface-variant text-sm">
+              <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              256-bit SSL
+            </div>
+            <div class="flex items-center gap-2 text-on-surface-variant text-sm">
+              <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Auto-delete after 1h
+            </div>
+            <div class="flex items-center gap-2 text-on-surface-variant text-sm">
+              <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Max 50MB per file
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: upload card -->
+        <div class="relative">
+          <!-- Floating badge -->
+          <div class="floating absolute -top-4 -right-4 bg-white dark:bg-surface-container rounded-2xl shadow-xl p-3 flex items-center gap-2.5 z-10 border border-outline-variant/20">
+            <div class="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center">
+              <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Status</p>
+              <p class="text-xs font-bold text-on-surface">Secure Processing</p>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-3xl p-8 shadow-blue-glow border border-outline-variant/10">
+            <p class="text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-4">Quick Start</p>
+            <div class="bg-surface-container-low rounded-2xl p-8 text-center group hover:bg-primary/5 transition-colors cursor-pointer border border-dashed border-primary/20 hover:border-primary/50"
+              onclick="showPage('tool', 'compress-pdf')">
+              <div class="w-16 h-16 bg-primary-fixed rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <h3 class="font-headline font-bold text-lg mb-1 text-on-surface">Drop your file here</h3>
+              <p class="text-sm text-on-surface-variant">PDF, Word, PPT, JPG, PNG supported</p>
+            </div>
+
+            <!-- Quick tool pills -->
+            <div class="grid grid-cols-2 gap-2 mt-4">
+              <button onclick="showPage('tool','compress-pdf')" class="p-3 bg-surface-container rounded-xl text-left hover:bg-primary/5 hover:border-primary/30 border border-transparent transition-all">
+                <p class="text-xs font-semibold text-on-surface">🗜️ Compress PDF</p>
+              </button>
+              <button onclick="showPage('tool','merge-pdf')" class="p-3 bg-surface-container rounded-xl text-left hover:bg-primary/5 hover:border-primary/30 border border-transparent transition-all">
+                <p class="text-xs font-semibold text-on-surface">📎 Merge PDF</p>
+              </button>
+              <button onclick="showPage('tool','compress-image')" class="p-3 bg-surface-container rounded-xl text-left hover:bg-primary/5 hover:border-primary/30 border border-transparent transition-all">
+                <p class="text-xs font-semibold text-on-surface">🖼️ Compress Image</p>
+              </button>
+              <button onclick="showPage('tool','word-to-pdf')" class="p-3 bg-surface-container rounded-xl text-left hover:bg-primary/5 hover:border-primary/30 border border-transparent transition-all">
+                <p class="text-xs font-semibold text-on-surface">📄 Word → PDF</p>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools Grid Section -->
+    <section id="tools-section" class="bg-surface-container-low py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-primary mb-3">Everything you need</p>
+            <h2 class="font-headline text-3xl lg:text-4xl font-extrabold text-on-surface">Precision tools for every file</h2>
+          </div>
+          <p class="text-on-surface-variant max-w-sm text-sm leading-relaxed">Built for speed, accuracy, and privacy. All processing happens on our secure servers.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Tool cards generated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Security / Bento Section -->
+    <section id="api-section" class="py-24 bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Security card (wide) -->
+          <div class="lg:col-span-8 signature-gradient rounded-3xl p-10 sm:p-14 text-white flex flex-col justify-between min-h-[380px]">
+            <div>
+              <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center mb-8">
+                <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              </div>
+              <h2 class="font-headline text-3xl font-extrabold mb-4">Enterprise-Grade Security</h2>
+              <p class="text-primary-fixed max-w-lg leading-relaxed">Your files are encrypted with 256-bit SSL in transit. We automatically delete all data from our servers within 1 hour of processing — your privacy is never compromised.</p>
+            </div>
+            <div class="flex flex-wrap gap-3 mt-8">
+              <span class="px-3 py-1.5 bg-white/10 rounded-full text-xs font-bold uppercase tracking-wider">GDPR Ready</span>
+              <span class="px-3 py-1.5 bg-white/10 rounded-full text-xs font-bold uppercase tracking-wider">256-Bit SSL</span>
+              <span class="px-3 py-1.5 bg-white/10 rounded-full text-xs font-bold uppercase tracking-wider">Auto-Delete</span>
+              <span class="px-3 py-1.5 bg-white/10 rounded-full text-xs font-bold uppercase tracking-wider">No Tracking</span>
+            </div>
+          </div>
+
+          <!-- API card (narrow) -->
+          <div class="lg:col-span-4 bg-surface-container-low rounded-3xl p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 bg-surface-container rounded-2xl flex items-center justify-center mb-6">
+                <svg class="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              </div>
+              <h3 class="font-headline text-2xl font-extrabold mb-3 text-on-surface">REST API</h3>
+              <p class="text-on-surface-variant text-sm leading-relaxed mb-6">Integrate PDFinfinity's PDF engine directly into your apps. Simple, documented, and fast.</p>
+              <div class="bg-on-surface/5 rounded-xl p-3 font-mono text-xs text-on-surface-variant overflow-x-auto">
+                POST /api/pdf/compress<br/>
+                POST /api/pdf/merge<br/>
+                POST /api/image/compress
+              </div>
+            </div>
+            <a href="https://github.com" target="_blank"
+              class="mt-6 w-full py-3.5 bg-on-surface text-surface rounded-full font-semibold text-sm text-center hover:opacity-90 transition-all block">
+              View API Docs →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-low border-t border-outline-variant/20 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 mb-12">
+          <div class="col-span-2">
+            <div class="flex items-center gap-2 font-headline font-extrabold text-lg mb-4">
+              <div class="w-7 h-7 signature-gradient rounded-lg flex items-center justify-center text-white font-black text-base">∞</div>
+              PDFinfinity
+            </div>
+            <p class="text-on-surface-variant text-sm max-w-xs leading-relaxed">Making PDF tools accessible, powerful, and secure for everyone.</p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-sm mb-4">PDF Tools</h4>
+            <ul class="space-y-2.5 text-sm text-on-surface-variant">
+              <li><button onclick="showPage('tool','compress-pdf')" class="hover:text-primary transition-colors">Compress PDF</button></li>
+              <li><button onclick="showPage('tool','merge-pdf')" class="hover:text-primary transition-colors">Merge PDF</button></li>
+              <li><button onclick="showPage('tool','split-pdf')" class="hover:text-primary transition-colors">Split PDF</button></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-sm mb-4">Convert</h4>
+            <ul class="space-y-2.5 text-sm text-on-surface-variant">
+              <li><button onclick="showPage('tool','word-to-pdf')" class="hover:text-primary transition-colors">Word to PDF</button></li>
+              <li><button onclick="showPage('tool','ppt-to-pdf')" class="hover:text-primary transition-colors">PPT to PDF</button></li>
+              <li><button onclick="showPage('tool','images-to-pdf')" class="hover:text-primary transition-colors">Images to PDF</button></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-sm mb-4">Company</h4>
+            <ul class="space-y-2.5 text-sm text-on-surface-variant">
+              <li><button onclick="showPage('about')" class="hover:text-primary transition-colors">About</button></li>
+              <li><a href="#" class="hover:text-primary transition-colors">Privacy</a></li>
+              <li><a href="#" class="hover:text-primary transition-colors">Terms</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-sm mb-4">Support</h4>
+            <ul class="space-y-2.5 text-sm text-on-surface-variant">
+              <li><a href="#" class="hover:text-primary transition-colors">Help Center</a></li>
+              <li><a href="#api-section" class="hover:text-primary transition-colors">API Docs</a></li>
+              <li><a href="#" class="hover:text-primary transition-colors">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8 border-t border-outline-variant/20">
+          <p class="text-on-surface-variant text-xs">© 2025 PDFinfinity. All rights reserved.</p>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-on-surface-variant text-xs font-medium uppercase tracking-widest">All Systems Operational</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       TOOL PAGE (Dynamic)
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <div id="page-tool" class="page-section pt-20 min-h-screen bg-surface">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12" id="tool-content">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       ABOUT PAGE
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <div id="page-about" class="page-section pt-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-20">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-secondary-container text-primary rounded-full text-xs font-semibold mb-6 uppercase tracking-widest">About</div>
+      <h1 class="font-headline text-4xl font-extrabold mb-6">Built for people who work with files every day</h1>
+      <p class="text-on-surface-variant text-lg leading-relaxed mb-8">PDFinfinity is a free, open-source PDF and file toolkit. We believe file manipulation tools should be fast, private, and accessible to everyone — without subscriptions, ads, or data harvesting.</p>
+      <div class="grid sm:grid-cols-3 gap-6 mt-12">
+        <div class="bg-surface-container-low rounded-2xl p-6">
+          <div class="text-3xl font-headline font-black text-primary mb-2">50MB</div>
+          <p class="text-on-surface-variant text-sm">Max file size per upload</p>
+        </div>
+        <div class="bg-surface-container-low rounded-2xl p-6">
+          <div class="text-3xl font-headline font-black text-primary mb-2">1hr</div>
+          <p class="text-on-surface-variant text-sm">Files auto-deleted from server</p>
+        </div>
+        <div class="bg-surface-container-low rounded-2xl p-6">
+          <div class="text-3xl font-headline font-black text-primary mb-2">8+</div>
+          <p class="text-on-surface-variant text-sm">Tools available for free</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="file-input-single" class="hidden" />
+  <input type="file" id="file-input-multiple" class="hidden" multiple />
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <script>
+  // ─── Configuration ────────────────────────────────────────────────────────
+  // Default to localhost for development, but can be overridden
+  const API_BASE = window.location.protocol === 'file:' 
+    ? 'http://localhost:3001' 
+    : window.location.origin;
+
+  // ─── Tool Definitions ─────────────────────────────────────────────────────
+  const TOOLS = [
+    {
+      id: 'compress-pdf',
+      title: 'Compress PDF',
+      description: 'Reduce PDF file size while preserving quality.',
+      icon: '🗜️',
+      color: 'blue',
+      accept: '.pdf',
+      multiple: false,
+      endpoint: '/api/pdf/compress',
+      category: 'PDF'
+    },
+    {
+      id: 'merge-pdf',
+      title: 'Merge PDF',
+      description: 'Combine multiple PDFs into one document.',
+      icon: '📎',
+      color: 'purple',
+      accept: '.pdf',
+      multiple: true,
+      endpoint: '/api/pdf/merge',
+      category: 'PDF'
+    },
+    {
+      id: 'split-pdf',
+      title: 'Split PDF',
+      description: 'Extract pages or split into separate files.',
+      icon: '✂️',
+      color: 'red',
+      accept: '.pdf',
+      multiple: false,
+      endpoint: '/api/pdf/split',
+      category: 'PDF'
+    },
+    {
+      id: 'compress-image',
+      title: 'Compress Image',
+      description: 'Shrink a single JPG/PNG/WebP file.',
+      icon: '🖼️',
+      color: 'green',
+      accept: '.jpg,.jpeg,.png,.webp',
+      multiple: false,
+      endpoint: '/api/image/compress',
+      category: 'Image'
+    },
+    {
+      id: 'compress-image-batch',
+      title: 'Batch Compress',
+      description: 'Compress multiple images into a ZIP archive.',
+      icon: '📦',
+      color: 'green',
+      accept: '.jpg,.jpeg,.png,.webp',
+      multiple: true,
+      endpoint: '/api/image/compress-batch',
+      category: 'Image'
+    },
+    {
+      id: 'word-to-pdf',
+      title: 'Word → PDF',
+      description: 'Convert DOC/DOCX files to PDF format.',
+      icon: '📄',
+      color: 'indigo',
+      accept: '.doc,.docx',
+      multiple: false,
+      endpoint: '/api/convert/word-to-pdf',
+      category: 'Convert'
+    },
+    {
+      id: 'ppt-to-pdf',
+      title: 'PPT → PDF',
+      description: 'Convert PowerPoint presentations to PDF.',
+      icon: '📊',
+      color: 'orange',
+      accept: '.ppt,.pptx',
+      multiple: false,
+      endpoint: '/api/convert/ppt-to-pdf',
+      category: 'Convert'
+    },
+    {
+      id: 'pdf-to-word',
+      title: 'PDF → Word',
+      description: 'Convert PDF back to editable Word documents.',
+      icon: '📝',
+      color: 'cyan',
+      accept: '.pdf',
+      multiple: false,
+      endpoint: '/api/convert/pdf-to-word',
+      category: 'Convert'
+    },
+    {
+      id: 'images-to-pdf',
+      title: 'Images → PDF',
+      description: 'Combine JPG/PNG images into a single PDF.',
+      icon: '🗂️',
+      color: 'teal',
+      accept: '.jpg,.jpeg,.png',
+      multiple: true,
+      endpoint: '/api/convert/images-to-pdf',
+      category: 'Convert'
+    }
+  ];
+
+  const COLOR_MAP = {
+    blue:   { bg: 'bg-blue-50',   text: 'text-blue-600',   dark: 'dark:bg-blue-900/20' },
+    purple: { bg: 'bg-purple-50', text: 'text-purple-600', dark: 'dark:bg-purple-900/20' },
+    red:    { bg: 'bg-red-50',    text: 'text-red-500',    dark: 'dark:bg-red-900/20' },
+    green:  { bg: 'bg-green-50',  text: 'text-green-600',  dark: 'dark:bg-green-900/20' },
+    indigo: { bg: 'bg-indigo-50', text: 'text-indigo-600', dark: 'dark:bg-indigo-900/20' },
+    orange: { bg: 'bg-orange-50', text: 'text-orange-500', dark: 'dark:bg-orange-900/20' },
+    cyan:   { bg: 'bg-cyan-50',   text: 'text-cyan-600',   dark: 'dark:bg-cyan-900/20' },
+    teal:   { bg: 'bg-teal-50',   text: 'text-teal-600',   dark: 'dark:bg-teal-900/20' },
+  };
+
+  // ─── State ────────────────────────────────────────────────────────────────
+  let currentTool = null;
+  let selectedFiles = [];
+  let isDark = localStorage.getItem('theme') === 'dark';
+
+  // ─── Init ─────────────────────────────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    applyTheme();
+    renderToolGrid();
+    showPage('home');
+  });
+
+  // ─── Theme ────────────────────────────────────────────────────────────────
+  function applyTheme() {
+    document.documentElement.classList.toggle('dark', isDark);
+    document.getElementById('sun-icon').classList.toggle('hidden', !isDark);
+    document.getElementById('moon-icon').classList.toggle('hidden', isDark);
+  }
+
+  function toggleDarkMode() {
+    isDark = !isDark;
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    applyTheme();
+  }
+
+  function toggleMobileNav() {
+    const nav = document.getElementById('mobile-nav');
+    nav.classList.toggle('open');
+  }
+
+  // ─── Page Navigation ──────────────────────────────────────────────────────
+  function showPage(page, toolId) {
+    // Hide all pages
+    document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+
+    if (page === 'home') {
+      document.getElementById('page-home').classList.add('active');
+    } else if (page === 'about') {
+      document.getElementById('page-about').classList.add('active');
+    } else if (page === 'tool' && toolId) {
+      const tool = TOOLS.find(t => t.id === toolId);
+      if (tool) {
+        currentTool = tool;
+        selectedFiles = [];
+        renderToolPage(tool);
+        document.getElementById('page-tool').classList.add('active');
+        window.scrollTo(0, 0);
+      }
+    }
+  }
+
+  // ─── Render Tool Grid ─────────────────────────────────────────────────────
+  function renderToolGrid() {
+    const grid = document.querySelector('#tools-section .grid');
+    if (!grid) return;
+
+    grid.innerHTML = TOOLS.map(tool => {
+      const col = COLOR_MAP[tool.color];
+      return `
+        <div class="tool-card bg-surface-container-lowest rounded-2xl p-6 border border-transparent hover:border-primary/10 cursor-pointer"
+          onclick="showPage('tool','${tool.id}')">
+          <div class="w-12 h-12 ${col.bg} rounded-xl flex items-center justify-center mb-5 text-2xl">${tool.icon}</div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60 mb-1 block">${tool.category}</span>
+          <h3 class="font-headline font-extrabold text-on-surface mb-2">${tool.title}</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed mb-5">${tool.description}</p>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary group-hover:gap-2.5 transition-all">
+            Get started
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ─── Render Tool Page ─────────────────────────────────────────────────────
+  function renderToolPage(tool) {
+    const col = COLOR_MAP[tool.color];
+    const isMultiple = tool.multiple;
+
+    let extraOptions = '';
+    if (tool.id === 'compress-image' || tool.id === 'compress-pdf') {
+      extraOptions = `
+        <div class="bg-surface-container-low rounded-2xl p-5 mb-6">
+          <label class="block text-sm font-semibold mb-3 text-on-surface">Quality: <span id="quality-label">80</span>%</label>
+          <input type="range" id="quality-slider" min="10" max="100" value="80"
+            oninput="document.getElementById('quality-label').textContent=this.value"
+            class="w-full">
+          <div class="flex justify-between text-xs text-on-surface-variant mt-1">
+            <span>Smaller file</span><span>Higher quality</span>
+          </div>
+        </div>
+      `;
+    }
+    if (tool.id === 'split-pdf') {
+      extraOptions = `
+        <div class="bg-surface-container-low rounded-2xl p-5 mb-6">
+          <label class="block text-sm font-semibold mb-3 text-on-surface">Split mode</label>
+          <div class="flex gap-3">
+            <button onclick="setSplitMode('all')" id="split-all" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-primary text-white transition-all">All pages</button>
+            <button onclick="setSplitMode('range')" id="split-range" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-surface-container text-on-surface transition-all">Page range</button>
+          </div>
+          <div id="range-input-wrap" class="hidden mt-4">
+            <input id="page-range" type="text" placeholder="e.g. 1,3,5-7" class="w-full rounded-xl border border-outline-variant/40 bg-surface px-4 py-2.5 text-sm focus:outline-none focus:border-primary"/>
+            <p class="text-xs text-on-surface-variant mt-1">Comma-separated pages or ranges (e.g. 1,3,5-7)</p>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('tool-content').innerHTML = `
+      <!-- Breadcrumb -->
+      <div class="flex items-center gap-2 text-sm text-on-surface-variant mb-8">
+        <button onclick="showPage('home')" class="hover:text-primary transition-colors">Tools</button>
+        <span>/</span>
+        <span class="text-on-surface font-medium">${tool.title}</span>
+      </div>
+
+      <!-- Header -->
+      <div class="flex items-center gap-4 mb-8">
+        <div class="w-14 h-14 ${col.bg} rounded-2xl flex items-center justify-center text-3xl shrink-0">${tool.icon}</div>
+        <div>
+          <h1 class="font-headline text-2xl font-extrabold text-on-surface">${tool.title}</h1>
+          <p class="text-on-surface-variant text-sm">${tool.description}</p>
+        </div>
+      </div>
+
+      <!-- Extra options (tool-specific) -->
+      ${extraOptions}
+
+      <!-- Drop Zone -->
+      <div id="drop-zone"
+        class="drop-zone rounded-2xl p-10 text-center mb-6 bg-surface-container-low"
+        ondragover="handleDragOver(event)"
+        ondragleave="handleDragLeave(event)"
+        ondrop="handleDrop(event)"
+        onclick="triggerFileInput()">
+        <div class="w-14 h-14 bg-primary-fixed/60 rounded-2xl flex items-center justify-center mx-auto mb-5">
+          <svg class="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+        </div>
+        <h3 class="font-headline font-bold text-lg text-on-surface mb-1">Drop ${isMultiple ? 'files' : 'file'} here</h3>
+        <p class="text-on-surface-variant text-sm mb-5">or click to browse &mdash; <span class="font-medium">${tool.accept.replace(/\./g,'').toUpperCase().replace(/,/g,', ')}</span></p>
+        <button class="signature-gradient text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:opacity-90 transition-all" onclick="event.stopPropagation(); triggerFileInput()">
+          Select ${isMultiple ? 'Files' : 'File'}
+        </button>
+        <p class="text-on-surface-variant text-xs mt-4">Max 50MB ${isMultiple ? 'per file' : ''}</p>
+      </div>
+
+      <!-- File List -->
+      <div id="file-list" class="hidden mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <p class="text-sm font-semibold text-on-surface">Selected files</p>
+          <button onclick="clearFiles()" class="text-xs text-red-500 hover:underline">Clear all</button>
+        </div>
+        <div id="file-items" class="bg-surface-container-low rounded-2xl overflow-hidden divide-y divide-outline-variant/10"></div>
+        ${isMultiple ? `<button onclick="triggerFileInput()" class="mt-3 text-sm text-primary font-medium hover:underline">+ Add more files</button>` : ''}
+      </div>
+
+      <!-- Process Button -->
+      <button id="process-btn" onclick="processFiles()"
+        class="w-full signature-gradient text-white py-4 rounded-full font-semibold text-base hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed hidden items-center justify-center gap-3">
+        Process ${tool.title}
+      </button>
+
+      <!-- Progress -->
+      <div id="progress-wrap" class="hidden mt-6">
+        <div class="flex justify-between text-sm mb-2">
+          <span class="text-on-surface font-medium">Processing…</span>
+          <span id="progress-pct" class="text-on-surface-variant">0%</span>
+        </div>
+        <div class="h-2 bg-surface-container rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full signature-gradient progress-animated rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+        <p class="text-xs text-on-surface-variant mt-2">Your file is being processed securely…</p>
+      </div>
+
+      <!-- Result -->
+      <div id="result-wrap" class="hidden mt-6 bg-surface-container-low rounded-2xl p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-semibold text-on-surface" id="result-title">Done!</p>
+            <p class="text-sm text-on-surface-variant mt-0.5" id="result-msg"></p>
+            <div id="result-stats" class="flex flex-wrap gap-4 mt-3"></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 mt-5">
+          <a id="download-btn" href="#" class="signature-gradient text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:opacity-90 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Download
+          </a>
+          <button onclick="resetTool()" class="px-6 py-2.5 rounded-full text-sm font-semibold border border-outline-variant/60 text-on-surface hover:bg-surface-container transition-all">
+            Process another
+          </button>
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div id="error-wrap" class="hidden mt-6 bg-error-container rounded-2xl p-5">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-error shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+          <p class="text-sm font-medium text-error" id="error-msg">An error occurred.</p>
+        </div>
+        <button onclick="resetTool()" class="mt-3 text-sm text-error font-medium hover:underline">Try again</button>
+      </div>
+    `;
+
+    // Set up file input
+    setupFileInput(tool);
+  }
+
+  // ─── Split mode toggle ────────────────────────────────────────────────────
+  let splitMode = 'all';
+  function setSplitMode(mode) {
+    splitMode = mode;
+    document.getElementById('split-all').className =
+      `flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all ${mode === 'all' ? 'bg-primary text-white' : 'bg-surface-container text-on-surface'}`;
+    document.getElementById('split-range').className =
+      `flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all ${mode === 'range' ? 'bg-primary text-white' : 'bg-surface-container text-on-surface'}`;
+    document.getElementById('range-input-wrap').classList.toggle('hidden', mode !== 'range');
+  }
+
+  // ─── File Input Setup ─────────────────────────────────────────────────────
+  function setupFileInput(tool) {
+    const input = tool.multiple
+      ? document.getElementById('file-input-multiple')
+      : document.getElementById('file-input-single');
+
+    input.accept = tool.accept;
+    input.onchange = (e) => handleFileSelect(Array.from(e.target.files));
+    input.value = ''; // Reset
+  }
+
+  function triggerFileInput() {
+    const input = currentTool.multiple
+      ? document.getElementById('file-input-multiple')
+      : document.getElementById('file-input-single');
+    input.click();
+  }
+
+  // ─── Drag & Drop ──────────────────────────────────────────────────────────
+  function handleDragOver(e) {
+    e.preventDefault();
+    document.getElementById('drop-zone').classList.add('drag-over');
+  }
+
+  function handleDragLeave(e) {
+    document.getElementById('drop-zone').classList.remove('drag-over');
+  }
+
+  function handleDrop(e) {
+    e.preventDefault();
+    document.getElementById('drop-zone').classList.remove('drag-over');
+    const files = Array.from(e.dataTransfer.files);
+    handleFileSelect(files);
+  }
+
+  // ─── File Selection & Validation ──────────────────────────────────────────
+  function handleFileSelect(files) {
+    if (!files.length) return;
+
+    // Validate
+    const MAX = 50 * 1024 * 1024; // 50MB
+    const acceptedExts = currentTool.accept.split(',').map(e => e.trim().toLowerCase());
+
+    const valid = [];
+    for (const f of files) {
+      const ext = '.' + f.name.split('.').pop().toLowerCase();
+      if (!acceptedExts.includes(ext)) {
+        showToast(`"${f.name}" is not a supported file type.`, 'error');
+        continue;
+      }
+      if (f.size > MAX) {
+        showToast(`"${f.name}" exceeds the 50MB limit.`, 'error');
+        continue;
+      }
+      valid.push(f);
+    }
+
+    if (!valid.length) return;
+
+    if (currentTool.multiple) {
+      selectedFiles = [...selectedFiles, ...valid];
+    } else {
+      selectedFiles = [valid[0]];
+    }
+
+    renderFileList();
+    showElement('process-btn', 'flex');
+    hideElement('result-wrap');
+    hideElement('error-wrap');
+  }
+
+  function renderFileList() {
+    const list = document.getElementById('file-items');
+    list.innerHTML = selectedFiles.map((f, i) => `
+      <div class="file-item flex items-center gap-3 px-4 py-3 rounded-xl">
+        <span class="text-lg shrink-0">${getFileEmoji(f.name)}</span>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-on-surface truncate">${f.name}</p>
+          <p class="text-xs text-on-surface-variant">${formatBytes(f.size)}</p>
+        </div>
+        <button onclick="removeFile(${i})" class="shrink-0 w-7 h-7 rounded-full hover:bg-red-100 flex items-center justify-center text-red-400 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    `).join('');
+
+    showElement('file-list');
+    if (selectedFiles.length > 0) {
+      hideElement('drop-zone'); // hide drop zone when files selected on single-file tools
+      if (!currentTool.multiple) {
+        document.getElementById('drop-zone').classList.add('hidden');
+      }
+    }
+  }
+
+  function removeFile(index) {
+    selectedFiles.splice(index, 1);
+    if (selectedFiles.length === 0) {
+      clearFiles();
+    } else {
+      renderFileList();
+    }
+  }
+
+  function clearFiles() {
+    selectedFiles = [];
+    hideElement('file-list');
+    hideElement('process-btn');
+    document.getElementById('drop-zone').classList.remove('hidden');
+  }
+
+  // ─── Process Files ────────────────────────────────────────────────────────
+  async function processFiles() {
+    if (!selectedFiles.length) return;
+
+    const tool = currentTool;
+    const formData = new FormData();
+
+    // Append files
+    const fieldName = tool.multiple ? 'files' : 'file';
+    selectedFiles.forEach(f => formData.append(fieldName, f));
+
+    // Tool-specific extra params
+    if (tool.id === 'compress-image' || tool.id === 'compress-pdf') {
+      formData.append('quality', document.getElementById('quality-slider')?.value || 80);
+    }
+    if (tool.id === 'split-pdf') {
+      formData.append('mode', splitMode);
+      if (splitMode === 'range') {
+        formData.append('pages', document.getElementById('page-range')?.value || '');
+      }
+    }
+
+    // Update UI
+    hideElement('process-btn');
+    showElement('progress-wrap');
+    hideElement('result-wrap');
+    hideElement('error-wrap');
+
+    // Animate progress (simulate)
+    let progress = 0;
+    const progressInterval = setInterval(() => {
+      progress = Math.min(progress + Math.random() * 15, 85);
+      updateProgress(progress);
+    }, 200);
+
+    try {
+      const response = await fetch(`${API_BASE}${tool.endpoint}`, {
+        method: 'POST',
+        body: formData
+      });
+
+      clearInterval(progressInterval);
+      updateProgress(100);
+
+      await new Promise(r => setTimeout(r, 300)); // brief pause for UX
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        if (data.requiresSetup) {
+          showError(`<strong>${data.message}</strong><br/><p class="mt-2 text-xs opacity-80">Server Setup Required: <code>${data.setupInstructions}</code></p>`);
+          return;
+        }
+        throw new Error(data.error || data.message || 'Processing failed.');
+      }
+
+      showResult(data, tool);
+    } catch (err) {
+      clearInterval(progressInterval);
+      hideElement('progress-wrap');
+      showError(err.message);
+    }
+  }
+
+  function updateProgress(pct) {
+    document.getElementById('progress-bar').style.width = `${pct}%`;
+    document.getElementById('progress-pct').textContent = `${Math.round(pct)}%`;
+  }
+
+  function showResult(data, tool) {
+    hideElement('progress-wrap');
+    showElement('result-wrap');
+
+    document.getElementById('result-title').textContent = '✅ Done!';
+    document.getElementById('result-msg').textContent = data.message;
+
+    // Stats badges
+    const stats = document.getElementById('result-stats');
+    stats.innerHTML = '';
+    if (data.originalSize && data.compressedSize) {
+      stats.innerHTML += `<span class="text-xs bg-surface-container px-3 py-1 rounded-full">Before: ${formatBytes(data.originalSize)}</span>`;
+      stats.innerHTML += `<span class="text-xs bg-surface-container px-3 py-1 rounded-full">After: ${formatBytes(data.compressedSize)}</span>`;
+      stats.innerHTML += `<span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full font-semibold">Saved ${data.savings}</span>`;
+    }
+    if (data.pageCount) {
+      stats.innerHTML += `<span class="text-xs bg-surface-container px-3 py-1 rounded-full">${data.pageCount} page(s)</span>`;
+    }
+
+    // Download link
+    const btn = document.getElementById('download-btn');
+    btn.href = `${API_BASE}${data.downloadUrl}`;
+    btn.download = data.filename || 'download';
+    btn.setAttribute('download', data.filename || 'download');
+
+    showToast('Processing complete! Ready to download.', 'success');
+  }
+
+  function showError(msg) {
+    showElement('error-wrap');
+    showElement('process-btn', 'flex');
+    document.getElementById('error-msg').textContent = msg || 'An unexpected error occurred. Please try again.';
+    showToast(msg, 'error');
+  }
+
+  function resetTool() {
+    clearFiles();
+    hideElement('result-wrap');
+    hideElement('error-wrap');
+    hideElement('progress-wrap');
+    showElement('process-btn', 'flex');
+    hideElement('process-btn');
+    updateProgress(0);
+  }
+
+  // ─── Toast Notifications ──────────────────────────────────────────────────
+  function showToast(message, type = 'info') {
+    const container = document.getElementById('toast-container');
+    const icons = {
+      success: '✅',
+      error: '❌',
+      info: 'ℹ️'
+    };
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `<span>${icons[type]}</span> <span>${message}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateX(20px)';
+      toast.style.transition = 'all 0.3s';
+      setTimeout(() => toast.remove(), 300);
+    }, 4000);
+  }
+
+  // ─── Helpers ──────────────────────────────────────────────────────────────
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function getFileEmoji(name) {
+    const ext = name.split('.').pop().toLowerCase();
+    const map = { pdf: '📕', doc: '📄', docx: '📄', ppt: '📊', pptx: '📊', jpg: '🖼️', jpeg: '🖼️', png: '🖼️', webp: '🖼️', zip: '🗂️' };
+    return map[ext] || '📁';
+  }
+
+  function showElement(id, display = 'block') {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.remove('hidden');
+      el.style.display = display === 'block' ? '' : display;
+    }
+  }
+
+  function hideElement(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  }
+  </script>
+</body>
+</html>
