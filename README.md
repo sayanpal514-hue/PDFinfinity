@@ -84,38 +84,6 @@ const API_BASE = 'http://localhost:3001'; // local
 
 ---
 
-## 🌐 Deployment
-
-### Frontend → Vercel
-
-```bash
-cd frontend
-npx vercel deploy --prod
-```
-
-Or connect your GitHub repo to Vercel and set root directory to `frontend/`.
-
-### Backend → Render
-
-1. Create a new **Web Service** on [render.com](https://render.com)
-2. Connect your repo, set root to `backend/`
-3. Build command: `npm install`
-4. Start command: `node server.js`
-5. Set environment variables:
-   - `PORT=10000`
-   - `NODE_ENV=production`
-   - `FRONTEND_URL=https://your-app.vercel.app`
-
-### Backend → Railway
-
-```bash
-cd backend
-railway init
-railway up
-```
-
----
-
 ## 📦 Dependencies
 
 ### Backend
